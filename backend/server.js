@@ -53,7 +53,7 @@ let port = 5000;
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
-    console.log("Databse connected successfully");
+    console.log("Database connected successfully");
 })
 .catch((err) => {
     console.log("Databae connection failed", err);

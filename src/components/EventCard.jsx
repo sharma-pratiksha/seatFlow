@@ -1,7 +1,24 @@
 import { Link } from "react-router-dom"
-import { useEffectEvent } from "react"
+import { useState } from "react"
+import { useAuth } from "../context/authContext"
+import { useNavigate } from "react-router-dom"
 
 const EventCard = ({ event }) => {
+
+  const {user, loading} = useAuth();
+  const navigate = useNavigate();
+
+  const [showLogin, setShowLogin] = useState(false);
+
+  const handleBookNow = () => {
+    if(loading) return;
+
+    if(user) {
+      navigate(`/listings/${event._id}`);
+    } else {
+      setShowLogin(true);
+    }
+  };
 
   return (
     <div className='border rounded-lg overflow-hidden shadow-sm'>
@@ -30,16 +47,45 @@ const EventCard = ({ event }) => {
           Starting from ₹{event.price}
         </p>
 
-        <p>Event ID: {event._id}</p>
-        <Link to={`/listings/${event._id}`}>
+        
         <button
+        onClick={handleBookNow}
+        disabled={loading}
           className='bg-blue-600 text-white px-4 py-2
                      rounded-lg! mt-4 hover:bg-blue-700
                      transition duration-200'
         >
           Book Now ↗︎
         </button>
-        </Link>
+      
+
+        {/* Login Popup */}
+
+        {showLogin && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div className="bg-white p-6 rounded-xl shadow-lg w-80">
+              <h2 className="text-xl font-semibold mb-3">
+                Login Required
+              </h2>
+              <p className="text-gray-600 mb-5">
+                Please login first to book your event.
+              </p>
+
+              <button 
+              onClick={() => navigate("/login")}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg w-full"
+              >
+                Login
+              </button>
+
+              <button 
+              onClick={() => setShowLogin(false)}
+              className="mt-3 text-gray-600 w-full">
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
       </div>
 
@@ -47,4 +93,4 @@ const EventCard = ({ event }) => {
   )
 }
 
-export default EventCard
+export default EventCard;

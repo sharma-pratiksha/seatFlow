@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
 import { FaUser, FaEnvelope, FaLock, FaEyeSlash, FaEye } from "react-icons/fa";
 import {useFormik} from 'formik'
+import { useAuth } from '../context/authContext';
 
  const validate = values => {
    const errors = {};
@@ -23,6 +24,10 @@ import {useFormik} from 'formik'
 
 
 const Login = () => {
+
+  const { setUser } = useAuth();
+
+  const navigate = useNavigate();
 
     const formik = useFormik({
         initialValues: {
@@ -55,6 +60,8 @@ onSubmit: async (values, { resetForm }) => {
       return;
     }
 
+    setUser(data.user);
+
     alert(data.message);
     console.log("Logged-in user:", data.user);
 
@@ -69,7 +76,6 @@ onSubmit: async (values, { resetForm }) => {
 
     })
     const [showPassword, setShowPassword] = useState(false);
-     const navigate = useNavigate();
 
   return (
     <div className='flex justify-center items-center min-h-screen px-4 py-8'>

@@ -1,7 +1,26 @@
-import loggo from '../assets/loggo.jpg'
+import loggo from '../assets/loggo.jpg' 
 import {Link} from "react-router-dom"
+import { useAuth } from '../context/authContext'
 
 const Navbar = () => {
+
+    const { user, setUser} = useAuth();
+
+    const handleLogout = async () => {
+        try {
+            const response = await fetch("http://localhost:5000/signup/logout", {
+                method: "POST",
+                credentials: "include",
+            });
+
+            if(response.ok) {
+                setUser(null);
+            }
+        } catch (error) {
+            console.error("Logout error:", error);
+        }
+    };
+
     let navBtn = 'text-blue-600 text-base font-semibold no-underline decoration-0  pb-1 mx-3 '
   return (
     <div>
@@ -17,13 +36,25 @@ const Navbar = () => {
             <Link to="/events" className={navBtn} style={{textDecoration: "none"}}>Events</Link>
             <Link to="/bookings" className={navBtn} style={{textDecoration: "none"}}>My Bookings</Link>
             </div>
-            <div className=' bg-blue-600 text-white border-2  absolute right-3 px-3 py-2 cursor-pointer rounded-xl hover:bg-blue-700'>
-                <button className='cbg-blue-600 text-white px-2 py-1 rounded-lg hover:bg-blue-700 transition duration-200'>
-                    <Link to='/login'
-                    className='font-semibold no-underline! text-white'>
-                    Login
-                    </Link>
-                    </button>
+            <div className=' text-black absolute right-3  cursor-pointer rounded-xl '>
+
+                    {!user ? (
+  <Link
+    to="/login"
+    className="bg-blue-600 text-white px-3 sm:px-5 py-2 rounded-lg text-sm sm:text-base font-semibold no-underline! hover:bg-blue-700 transition whitespace-nowrap"
+  >
+    Login
+  </Link>
+) : (
+  <button
+    onClick={handleLogout}
+    className="bg-blue-600 text-white px-3 sm:px-5 py-2 rounded-lg! text-sm sm:text-base font-semibold hover:bg-blue-700 transition whitespace-nowrap"
+  >
+    Logout
+  </button>
+)}
+
+
             </div>
             </div>
         </nav>

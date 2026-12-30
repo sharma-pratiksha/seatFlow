@@ -49,8 +49,8 @@ const BookingPage = () => {
   }
 
   return (
-    <div className=''>
-      <div className=' bg-white mx-5 my-2 rounded-3xl shadow-md p-6 flex '>
+    <div className="min-h-screen bg-gray-50 pt-24">
+      <div className=' bg-white mx-5 my-2 rounded-3xl shadow-md  flex '>
       <div className="w-[310px] h-[210px] rounded-xl overflow-hidden">
         <img
            src={event.image}
@@ -110,7 +110,7 @@ const BookingPage = () => {
             />
             </div>
 
-          <label htmlFor='Fullname' className='block mb-2 ml-1  font-semibold'>Full Name</label>
+          <label htmlFor='Fullname' className='block mb-2 ml-1  font-semibold'>Contact Number</label>
           <div className="relative w-full">
             <FiPhone
             className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xl pointer-events-none"
@@ -118,11 +118,12 @@ const BookingPage = () => {
             
             <input
             type="text"
-            placeholder="Enter your full name"
+            placeholder="Enter your number"
             id="Fullname"
             className="w-full border border-gray-300 rounded-2xl py-3 pl-10 pr-3 mb-3 outline-none focus:border-blue-500"
             />
             </div>
+            <button className='bg-blue-700 rounded-xl! p-3 text-white font-semibold'>Confirm Booking</button>
 
         </form>
       </div>
